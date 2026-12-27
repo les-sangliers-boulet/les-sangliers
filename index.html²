@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les Sangliers - Sport et convivialité</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f0e8;
+  color: #333;
+  text-align: center;
+}
+header {
+  background: #263d2b;
+  color: white;
+  padding: 45px 20px;
+}
+h1 { font-size: 42px; }
+main { padding: 35px 20px; }
+section {
+  background: white;
+  max-width: 750px;
+  margin: 20px auto;
+  padding: 25px;
+  border-radius: 15px;
+}
+footer {
+  background: #263d2b;
+  color: white;
+  padding: 20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🐗 LES SANGLIERS 🐗</h1>
+<p>Sport, convivialité et bonne humeur !</p>
+</header>
+
+<main>
+<section>
+<h2>Bienvenue chez les Sangliers !</h2>
+<p>Un groupe d'amis réunis autour du sport, du partage et de la convivialité.</p>
+</section>
+
+<section>
+<h2>Nos activités</h2>
+<p>🏃 Course à pied</p>
+<p>🚴 Vélo</p>
+<p>🎿 Ski</p>
+<p>🌲 Trails et aventures sportives</p>
+</section>
+
+<section>
+<h2>Nos rendez-vous</h2>
+<p>Retrouvez ici nos sorties, nos événements et nos aventures.</p>
+</section>
+</main>
+
+<footer>
+<p>Les Sangliers - Toujours dans la bonne humeur !</p>
+</footer>
+
+</body>
+</html>
