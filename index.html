@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17251e">
+<title>Les Sangliers — Une bande, mille aventures</title>
+<style>
+:root{--forest:#101b35;--green:#1d2c50;--moss:#c71932;--cream:#f4f5f8;--paper:#ffffff;--rust:#d71932;--ink:#17213a;--muted:#667085;--line:#e1e5ed;--shadow:0 12px 35px #101b3512}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button,.btn{border:0;border-radius:999px;padding:12px 18px;background:var(--rust);color:white;font-weight:750;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}button:hover,.btn:hover{filter:brightness(.94)}.btn.secondary,button.secondary{background:#e8e4d8;color:var(--forest)}.btn.dark,button.dark{background:var(--forest)}
+header{background:var(--forest);color:var(--cream);position:sticky;top:0;z-index:10;box-shadow:0 4px 20px #0002}
+.nav{max-width:1180px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.08em}.brand-logo{width:76px;height:62px;object-fit:contain;background:#fff;border-radius:12px;padding:3px}.brand small{display:block;font-size:10px;letter-spacing:.18em;color:#c5cbbd;font-weight:600}
+nav{display:flex;gap:7px;flex-wrap:wrap}nav a{padding:9px 12px;border-radius:20px;color:#e8e8dc;font-size:14px}nav a:hover{background:#ffffff18}
+.menu{display:none;background:transparent;border:1px solid #ffffff55}
+.hero{background:linear-gradient(115deg,#17251ef2,#17251eaa),url('https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1800&q=85') center/cover;color:var(--cream);padding:88px 22px 82px}
+.hero-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.35fr .65fr;gap:35px;align-items:center}
+.kicker{color:#d8a17b;font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-.055em;margin:15px 0 20px;max-width:750px}
+.hero p{font-size:19px;color:#e2e4d9;max-width:650px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.hero-stamp{border:1px solid #d6cdb555;background:#ffffff0b;border-radius:28px;padding:28px;text-align:center;transform:rotate(2deg)}
+.boar{font-size:90px;line-height:1}.hero-stamp strong{display:block;font-size:20px;margin-top:10px}.hero-stamp span{font-size:13px;color:#d4d7cb}
+main{max-width:1180px;margin:auto;padding:58px 22px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}.section-head h2{font-size:clamp(28px,4vw,42px);line-height:1.05;margin:6px 0;color:var(--forest);letter-spacing:-.04em}.section-head p{margin:0;color:var(--muted);max-width:560px}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.17em;font-weight:850;color:var(--rust)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:23px;box-shadow:var(--shadow)}
+.card-icon{font-size:29px}.card h3{margin:9px 0 5px;color:var(--forest);font-size:21px}.card p{margin:0;color:var(--muted);font-size:14px}
+.sports{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sport{background:var(--green);color:white;border-radius:18px;padding:19px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between}.sport b{font-size:16px}.sport span{font-size:27px}
+.band{background:var(--forest);color:var(--cream);border-radius:28px;padding:32px;display:flex;justify-content:space-between;gap:25px;align-items:center;margin:15px 0 60px}.band h2{margin:0 0 6px;font-size:28px}.band p{margin:0;color:#d1d8cc}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.panel h3{margin:0 0 14px;color:var(--forest)}
+form{display:grid;gap:12px}label{font-size:13px;font-weight:750;color:var(--green)}input,textarea,select{width:100%;padding:12px 13px;border:1px solid #d8d3c6;border-radius:12px;background:white;color:var(--ink)}textarea{min-height:100px;resize:vertical}
+.hint{font-size:12px;color:var(--muted)}
+.event-list,.suggestion-list,.photo-grid{display:grid;gap:12px}
+.event{padding:15px;border:1px solid var(--line);border-radius:15px;display:grid;grid-template-columns:70px 1fr;gap:13px;background:#fff}
+.datebox{background:#edf0e7;border-radius:12px;text-align:center;padding:8px;color:var(--green);font-weight:850}.datebox strong{display:block;font-size:24px;line-height:1.1}
+.event h4{margin:0 0 3px}.event p{margin:0;color:var(--muted);font-size:13px}
+.photo-grid{grid-template-columns:repeat(3,1fr)}
+.photo{border-radius:16px;overflow:hidden;background:#e7e1d3;min-height:150px;position:relative}.photo img{width:100%;height:190px;object-fit:cover;display:block}.photo small{display:block;padding:9px 11px;background:white}
+.empty{border:1px dashed #c9c2b2;border-radius:15px;padding:22px;text-align:center;color:var(--muted);font-size:14px}
+footer{background:var(--forest);color:#e8e5d9;padding:35px 22px;margin-top:55px}.foot{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;align-items:center}.foot small{color:#bfc7ba}
+.notice{background:#fff3dc;border:1px solid #efd6a9;color:#654a26;padding:13px 15px;border-radius:13px;font-size:13px;margin-top:13px}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+@media(max-width:850px){.hero-inner{grid-template-columns:1fr}.hero-stamp{display:none}.cards{grid-template-columns:1fr 1fr}.sports{grid-template-columns:1fr 1fr}.two-col{grid-template-columns:1fr}}
+@media(max-width:620px){.nav{align-items:flex-start}.menu{display:inline-flex}nav{display:none;position:absolute;top:72px;left:0;right:0;background:var(--forest);padding:10px 18px 18px;flex-direction:column}nav.open{display:flex}nav a{padding:12px}.hero{padding:65px 20px}.hero p{font-size:16px}main{padding:42px 18px}.cards,.photo-grid{grid-template-columns:1fr}.sports{grid-template-columns:1fr 1fr}.section-head{display:block}.band{display:block;padding:25px}.band .btn{margin-top:18px}.foot{display:block}.foot small{display:block;margin-top:8px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="nav">
+  <a class="brand" href="#accueil"><img class="brand-logo" src="logo-sangliers.webp" alt="Logo Les Sangliers Boulet Since 2003"><span>LES SANGLIERS<small>UNE BANDE · MILLE AVENTURES</small></span></a>
+  <button class="menu" id="menuBtn" aria-label="Ouvrir le menu">☰</button>
+  <nav id="nav">
+   <a href="#accueil">Accueil</a><a href="#activites">Activités</a><a href="#agenda">Agenda</a><a href="#photos">Photos</a><a href="#suggestions">Suggestions</a>
+  </nav>
+ </div>
+</header>
+<section class="hero" id="accueil">
+ <div class="hero-inner">
+  <div><div class="kicker">Le terrain de jeu est sans limite</div><h1>Une bande.<br>Des défis.<br>Des souvenirs.</h1>
+   <p>Course, vélo, ski, randonnée, natation… Chez les Sangliers, toutes les envies sportives sont les bienvenues. L'essentiel : partager l'aventure !</p>
+   <div class="hero-actions"><a class="btn" href="#agenda">Voir les rendez-vous ↓</a><a class="btn secondary" href="#photos">Nos photos</a></div>
+  </div>
+  <div class="hero-stamp"><div class="boar">🐗</div><strong>Esprit Sangliers</strong><span>Sport · Amitié · Bonne humeur</span></div>
+ </div>
+</section>
+<main>
+ <section>
+  <div class="section-head"><div><div class="eyebrow">Bienvenue dans la tribu</div><h2>On bouge comme on aime.</h2></div><p>Un groupe ouvert à toutes les disciplines, à tous les niveaux et à toutes les idées de sorties sportives.</p></div>
+  <div class="cards">
+   <article class="card"><div class="card-icon">📷</div><h3>Les photos</h3><p>Retrouver les images de nos sorties, nos courses et nos bons moments.</p></article>
+   <article class="card"><div class="card-icon">🗓️</div><h3>L'agenda</h3><p>Consulter les prochaines activités, les lieux de rendez-vous et les informations pratiques.</p></article>
+   <article class="card"><div class="card-icon">💡</div><h3>Vos suggestions</h3><p>Partager une idée de sortie ou une nouvelle activité avec la tribu.</p></article>
+  </div>
+ </section>
+ <section id="activites" style="padding-top:65px">
+  <div class="section-head"><div><div class="eyebrow">Multisports, sans frontières</div><h2>Toutes les aventures sont bonnes.</h2></div><p>La liste n'est jamais fermée : proposez aussi les sports qui ne figurent pas ici.</p></div>
+  <div class="sports">
+   <div class="sport"><span>🏃</span><b>Course & trail</b></div><div class="sport"><span>🚴</span><b>Vélo & VTT</b></div>
+   <div class="sport"><span>⛷️</span><b>Ski & neige</b></div><div class="sport"><span>🥾</span><b>Marche & randonnée</b></div>
+   <div class="sport"><span>🏊</span><b>Natation & eau libre</b></div><div class="sport"><span>🛶</span><b>Kayak & nautisme</b></div>
+   <div class="sport"><span>🧗</span><b>Escalade & montagne</b></div><div class="sport"><span>🏸</span><b>Autres sports…</b></div>
+  </div>
+ </section>
+ <div class="band"><div><h2>La prochaine aventure se prépare ici.</h2><p>Consulte l'agenda ou partage une idée avec les Sangliers.</p></div><a class="btn" href="#suggestions">Proposer une idée</a></div>
+ <section id="agenda">
+  <div class="section-head"><div><div class="eyebrow">À vos agendas</div><h2>Les prochains rendez-vous.</h2></div><p>Les événements ajoutés depuis ce navigateur apparaîtront ci-dessous. La publication partagée sera activée lors de la mise en place de l'espace en ligne.</p></div>
+  <div class="two-col">
+   <div class="panel"><h3>Calendrier des sorties</h3><div class="event-list" id="events"><div class="empty">Aucun événement enregistré pour le moment.</div></div></div>
+   <div class="panel"><h3>Ajouter un événement (démo)</h3><form id="eventForm">
+    <div><label for="eventTitle">Nom de l'activité</label><input id="eventTitle" required placeholder="Ex. Sortie vélo du dimanche"></div>
+    <div><label for="eventDate">Date</label><input id="eventDate" type="date" required></div>
+    <div><label for="eventPlace">Lieu / rendez-vous</label><input id="eventPlace" placeholder="Ex. Parking du Boulet"></div>
+    <div><label for="eventSport">Discipline</label><input id="eventSport" placeholder="Ex. Vélo, trail, ski…"></div>
+    <div><label for="eventInfo">Informations complémentaires</label><textarea id="eventInfo" placeholder="Heure, distance, matériel, niveau…"></textarea></div>
+    <button type="submit">Ajouter à l'agenda</button>
+   </form></div>
+  </div>
+ </section>
+ <section id="photos" style="padding-top:65px">
+  <div class="section-head"><div><div class="eyebrow">Nos souvenirs</div><h2>La galerie des Sangliers.</h2></div><p>Déposer les photos de nos sorties et retrouver les bons moments partagés.</p></div>
+  <div class="two-col">
+   <div class="panel"><h3>Ajouter des photos (démo)</h3><form id="photoForm">
+    <div><label for="photoAlbum">Nom de l'album / sortie</label><input id="photoAlbum" required placeholder="Ex. Sortie au Boulet"></div>
+    <div><label for="photoFiles">Choisir des photos</label><input id="photoFiles" type="file" accept="image/*" multiple required></div>
+    <p class="hint">Pour cette maquette, les photos sont conservées uniquement dans ce navigateur. Évite les fichiers volumineux.</p>
+    <button type="submit">Ajouter à la galerie</button>
+   </form></div>
+   <div class="panel"><h3>La galerie</h3><div class="photo-grid" id="gallery"><div class="empty" style="grid-column:1/-1">Les photos de la tribu apparaîtront ici.</div></div></div>
+  </div>
+ </section>
+ <section id="suggestions" style="padding-top:65px">
+  <div class="section-head"><div><div class="eyebrow">La boîte à idées</div><h2>Une envie ? Une suggestion ?</h2></div><p>Une sortie, une destination, un sport à découvrir ou une idée originale : toutes les propositions sont les bienvenues.</p></div>
+  <div class="two-col">
+   <div class="panel"><h3>Déposer une suggestion</h3><form id="suggestForm">
+    <div><label for="suggestName">Prénom ou surnom (facultatif)</label><input id="suggestName" placeholder="Ex. Dédé"></div>
+    <div><label for="suggestType">Type de proposition</label><select id="suggestType"><option>Sortie sportive</option><option>Course / événement</option><option>Nouveau sport à essayer</option><option>Moment convivial</option><option>Autre idée</option></select></div>
+    <div><label for="suggestText">Votre idée</label><textarea id="suggestText" required placeholder="Racontez-nous votre idée…"></textarea></div>
+    <button type="submit">Envoyer la suggestion</button>
+   </form><div class="notice">Version de démonstration : les suggestions sont enregistrées localement sur cet appareil, elles ne sont pas encore transmises au groupe.</div></div>
+   <div class="panel"><h3>Suggestions déposées (sur cet appareil)</h3><div class="suggestion-list" id="suggestionsList"><div class="empty">Aucune suggestion pour le moment.</div></div></div>
+  </div>
+ </section>
+ <div class="notice"><strong>À savoir :</strong> cette première maquette permet de tester l'apparence et les formulaires. Pour que plusieurs membres puissent déposer des photos, consulter le même agenda et envoyer des suggestions depuis leurs propres appareils, il faudra connecter le site à une base de données et mettre en place des comptes / droits d'accès.</div>
+</main>
+<footer><div class="foot"><div><strong>🐗 LES SANGLIERS</strong><br><small>Une bande · Mille aventures</small></div><small>Le groupe multisports des Sangliers · Boulet since 2003</small></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+$('menuBtn').addEventListener('click',()=>$('nav').classList.toggle('open'));
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>$('nav').classList.remove('open')));
+const get=(k)=>{try{return JSON.parse(localStorage.getItem('sangliers_'+k)||'[]')}catch(e){return []}};
+const put=(k,v)=>localStorage.setItem('sangliers_'+k,JSON.stringify(v));
+function renderEvents(){let data=get('events').sort((a,b)=>a.date.localeCompare(b.date));$('events').innerHTML=data.length?data.map(e=>{let d=new Date(e.date+'T12:00:00');return `<div class="event"><div class="datebox"><strong>${d.getDate()}</strong>${d.toLocaleDateString('fr-FR',{month:'short'})}</div><div><h4>${esc(e.title)}</h4><p>${esc(e.sport||'Activité')} · ${esc(e.place||'Lieu à préciser')}</p><p>${esc(e.info||'')}</p></div></div>`}).join(''):'<div class="empty">Aucun événement enregistré pour le moment.</div>'}
+function renderSuggestions(){let data=get('suggestions');$('suggestionsList').innerHTML=data.length?data.map(s=>`<div class="event"><div class="datebox">💡</div><div><h4>${esc(s.type)}</h4><p>${esc(s.name||'Membre des Sangliers')} · ${esc(s.date)}</p><p>${esc(s.text)}</p></div></div>`).join(''):'<div class="empty">Aucune suggestion pour le moment.</div>'}
+function renderPhotos(){let data=get('photos');$('gallery').innerHTML=data.length?data.map(p=>`<div class="photo"><img src="${p.data}" alt="${esc(p.album)}"><small>${esc(p.album)}</small></div>`).join(''):'<div class="empty" style="grid-column:1/-1">Les photos de la tribu apparaîtront ici.</div>'}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('eventForm').addEventListener('submit',e=>{e.preventDefault();let data=get('events');data.push({title:$('eventTitle').value,date:$('eventDate').value,place:$('eventPlace').value,sport:$('eventSport').value,info:$('eventInfo').value});put('events',data);e.target.reset();renderEvents()});
+$('suggestForm').addEventListener('submit',e=>{e.preventDefault();let data=get('suggestions');data.unshift({name:$('suggestName').value,type:$('suggestType').value,text:$('suggestText').value,date:new Date().toLocaleDateString('fr-FR')});put('suggestions',data);e.target.reset();renderSuggestions();alert('Suggestion enregistrée sur cet appareil (version démo).')});
+$('photoForm').addEventListener('submit',async e=>{e.preventDefault();let files=[...$('photoFiles').files];let data=get('photos');for(let f of files){if(!f.type.startsWith('image/'))continue;if(f.size>1500000){alert('Une photo dépasse 1,5 Mo. Réduis sa taille pour cette démo.');continue}let src=await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)});data.unshift({album:$('photoAlbum').value,data:src})}try{put('photos',data);renderPhotos();e.target.reset()}catch(err){alert('Stockage local plein : essaie avec moins de photos.')}})
+renderEvents();renderSuggestions();renderPhotos();
+</script>
+</body></html>
