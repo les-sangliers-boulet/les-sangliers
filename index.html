@@ -338,9 +338,14 @@ function afficherAgenda(){
   const jour=d.toLocaleDateString("fr-FR",{day:"2-digit"});
   const mois=d.toLocaleDateString("fr-FR",{month:"short"});
   return `<article class="event">
-   <div class="datebox"><strong>${jour}</strong>${mois}</div>
-   <div><h4>${safe(e.titre)}</h4><p>${safe(e.lieu||"")}</p><p>${safe(e.details||"")}</p></div>
-  </article>`;
+  <div class="datebox"><strong>${jour}</strong>${mois}</div>
+  <div>
+    <h4>${safe(e.titre)}</h4>
+    <p>${safe(e.lieu || "")}</p>
+    <p>${safe(e.details || "")}</p>
+    ${e.image ? `<img src="${encodeURI(e.image)}" alt="Bonne année 2027 chez les Sangliers" style="display:block;width:100%;max-width:420px;height:auto;margin-top:15px;border-radius:12px;">` : ""}
+  </div>
+</article>`;
  }).join("");
 }
 
